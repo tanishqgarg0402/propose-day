@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Propose Day | For Annu 💍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffdde1 0, #ee9ca7 35%, #1f1b2e 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .wrapper {
+      max-width: 960px;
+      width: 100%;
+      background: rgba(10, 7, 20, 0.7);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left {
+      padding: 28px 26px 20px;
+      position: relative;
+    }
+
+    .right {
+      position: relative;
+      background: radial-gradient(circle at 0 0, #ffe1f3 0, #ff99c8 40%, #ff5f7e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff4b5c);
+      transform: rotate(-45deg);
+      opacity: 0.26;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff4b5c);
+      border-radius: 50%;
+    }
+
+    .floating-heart::before {
+      top: -70px;
+      left: 0;
+    }
+
+    .floating-heart::after {
+      top: 0;
+      left: 70px;
+    }
+
+    .floating-heart.h1 { top: -50px; left: -40px; animation-delay: 0s; }
+    .floating-heart.h2 { bottom: -55px; right: -15px; animation-delay: 2.3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-45deg); }
+      50% { transform: translateY(-18px) rotate(-45deg); }
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffabc9;
+      margin-bottom: 4px;
+    }
+
+    .date {
+      font-size: 0.9rem;
+      color: #ffcfe8;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .name-highlight {
+      color: #ff7eb3;
+    }
+
+    .para {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ff9ec8;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 10px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    li span.icon {
+      font-size: 1rem;
+    }
+
+    .memory-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+      color: #ffd6f1;
+    }
+
+    .question {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #ffd2f2;
+    }
+
+    .signature {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: #ffe3f6;
+    }
+
+    .signature strong {
+      font-size: 1.06rem;
+    }
+
+    .button-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
+      color: #fff;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #ff7eb3, #ff5f7e);
+      border-color: transparent;
+      box-shadow: 0 12px 22px rgba(255, 120, 160, 0.5);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn span.emoji {
+      font-size: 1rem;
+    }
+
+    /* NO button so it can move */
+    #no-btn {
+      position: relative;
+    }
+
+    #answer-box {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #bfc2ff;
+      min-height: 24px;
+    }
+
+    .right-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 280px;
+    }
+
+    .ring {
+      font-size: 4rem;
+      margin-bottom: 8px;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .right-inner h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .right-inner p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .tiny-note {
+      font-size: 0.8rem;
+      color: #ffe8ff;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #a5a8e8;
+    }
+
+    /* FULL-SCREEN HEART-LIKE BACKGROUND GROWTH (lighter red) */
+    .heart-bg {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      pointer-events: none;
+    }
+
+    .heart-bg-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffc1d9, #ff6f91 60%, #ff3b6b 100%);
+      transform: scale(0);
+      animation: expandHeart 0.9s ease-out forwards;
+    }
+
+    @keyframes expandHeart {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      70% {
+        transform: scale(15);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(18);
+        opacity: 0.95;
+      }
+    }
+
+    /* POPUP HEART when she clicks YES */
+    .heart-popup {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+
+    .heart-popup-inner {
+      text-align: center;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .heart-popup-inner .big-heart {
+      font-size: 5rem;
+      animation: beat 0.9s infinite;
+    }
+
+    .heart-popup-inner p {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- LEFT: STORY + PROPOSAL -->
+    <div class="left">
+      <div class="tagline">Propose Day • 8 February 2026</div>
+      
+      <h1>
+        Dear <span class="name-highlight">Annu</span>,<br />
+        can I ask you something?
+      </h1>
+
+      <div class="memory-badge">
+        Since <strong>22 March 2025</strong> you’ve been my favourite part of every day.
+      </div>
+
+      <p class="para">
+        We met by a chance none of us were prepared for something that we are today. Hum dono bss ghum rhee thee uss din and firr hmnee ekk game khela and a lot of things happened that day. we talked literally the whole night aur tab bhi hum rukk nhi rhee thee morning mai bhii baat krr rhee thee sabb kuch ekdm unplanned thaa but from that day everything became quite beautiful since that day. loveee uhhh babu💗. You’re the first thought that comes in my mind just after waking up, makes me smile in the morning and the last comfort before I sleep.
+      </p>
+
+      <div class="section-title">Little things that made me fall for you</div>
+      <ul>
+        <li><span class="icon">💗</span><span>The way you say “Taaaaanu” and uss k baad merii saari tension khtm hojaat haii.</span></li>
+        <li><span class="icon">🎧</span><span>How our regular calls and shared reels make even boring days feel interesting.</span></li>
+        <li><span class="icon">🤭</span><span>Your smile is something I crave for the whole day, that’s the main reason I want video calls everyday.</span></li>
+        <li><span class="icon">🌙</span><span>The late night calls where we talk to each other and are always there for each other at both lows and highs.</span></li>
+      </ul>
+
+      <p class="para">
+        I don’t know what the future looks like in detail, but I know this –  
+        I want to celebrate my good days with you and survive the bad days with you.
+        I want us to keep choosing each other, again and again, no matter how normal
+        or crazy life gets.
+      </p>
+
+      <p class="question">
+        So on this Propose Day, I want to ask you, 
+      </p>
+
+      <p class="question">
+        Will you be mine, not just for today, but for every tomorrow we get? 💍
+      </p>
+
+      <p class="signature">
+        With all my heart,<br />
+        <strong>Your Taanu</strong> 🫶
+      </p>
+
+      <div class="button-row">
+        <button class="btn primary" onclick="showAnswer('yes')">
+          <span class="emoji">✅</span>
+          <span>Yes, obviously!</span>
+        </button>
+        <button class="btn" id="no-btn" onclick="moveNoButton(event)">
+          <span class="emoji">😏</span>
+          <span>No</span>
+        </button>
+      </div>
+
+      <div id="answer-box">
+        (Your answer goes here 👇)
+      </div>
+
+      <div class="footer">
+        This page is just between you and me. No crowd, no noise. Just our little moment on a screen that I hope turns into a lifetime in reality.
+      </div>
+    </div>
+
+    <!-- RIGHT: VISUAL / VIBE -->
+    <div class="right">
+      <div class="floating-heart h1"></div>
+      <div class="floating-heart h2"></div>
+
+      <div class="right-inner">
+        <div class="ring">💍</div>
+        <h2>One question. One answer.</h2>
+        <p>
+          I didn’t buy a billboard,  
+          I didn’t hire a band,  
+          I made this tiny website instead…  
+          because it’s built with something I’m best at –  
+          overthinking and loving you.
+        </p>
+        <p class="tiny-note">
+          (Press the button that your heart already chose.)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expanding heart background -->
+  <div class="heart-bg" id="heart-bg">
+    <div class="heart-bg-circle"></div>
+  </div>
+
+  <!-- Heart popup for YES -->
+  <div class="heart-popup" id="heart-popup">
+    <div class="heart-popup-inner">
+      <div class="big-heart">❤️</div>
+      <p>Thank you for saying YES, my love 🥹💖</p>
+    </div>
+  </div>
+
+<script>
+  function showAnswer(type) {
+    const box = document.getElementById("answer-box");
+    if (type === "yes") {
+      box.innerHTML = "You just made this the best Propose Day of my life 🥹💖 I promise to keep choosing you, every single day.";
+
+      const heartBg = document.getElementById("heart-bg");
+      const popup = document.getElementById("heart-popup");
+
+      // show expanding heart background
+      heartBg.style.display = "flex";
+      const circle = heartBg.querySelector(".heart-bg-circle");
+      circle.style.animation = "none";
+      void circle.offsetWidth; // restart animation
+      circle.style.animation = "expandHeart 0.9s ease-out forwards";
+
+      // show heart popup
+      popup.style.display = "flex";
+
+      // after some time, reload same page
+      setTimeout(() => {
+        window.location.reload();   // reloads the same webpage
+      }, 2500);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function moveNoButton(event) {
+    const btn = document.getElementById("no-btn");
+    const wrapper = document.querySelector(".wrapper");
+    const box = document.getElementById("answer-box");
+
+    // show line when she clicks No
+    box.innerHTML = "Not an option, baby 💅";
+
+    btn.style.position = "absolute";
+
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+
+    const maxX = wrapperRect.width - btnRect.width - 20;
+    const maxY = wrapperRect.height - btnRect.height - 20;
+
+    const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+  }
+</script>
+
+</body>
+</html>
